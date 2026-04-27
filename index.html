@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pregunta especial</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 100px;
+      background-color: #ffe6f0;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #ff4d88;
+      padding: 0 20px;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yes {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    #no {
+      background-color: #f44336;
+      color: white;
+      position: relative;
+    }
+
+    /* Animación del gatito */
+    .cat {
+      width: 220px;
+      margin-top: 20px;
+      animation: pop 0.6s ease forwards, float 2s ease-in-out infinite;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0);
+        opacity: 0;
+      }
+      60% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 id="question">¿Te gustaría salir conmigo algún día? ☕✨</h1>
+
+  <button id="yes" class="btn">Sí 😄</button>
+  <button id="no" class="btn">No 😅</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const question = document.getElementById("question");
+
+    let messages = [
+      "¿Segura? Prometo que soy buena compañía 😌",
+      "Podría ser divertido 👀",
+      "Sin presión eh 😅",
+      "Solo digo... valdría la pena 😏",
+      "Igual seguimos siendo cool 😄"
+    ];
+
+    let index = 0;
+    let scale = 1;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 150 - 75;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      question.textContent = messages[index % messages.length];
+      index++;
+
+      scale += 0.05;
+      yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>Sabía que dirías que sí 😭💖</h1>
+        <p>Ahora toca planear algo bonito ✨</p>
+        <img class="cat" src="https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif" alt="gatito tierno">
+      `;
+    });
+  </script>
+
+</body>
+</html>
